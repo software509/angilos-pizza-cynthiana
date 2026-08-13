@@ -1,0 +1,135 @@
+@import 'tailwindcss';
+
+/* Self-hosted — no external font CDN. */
+@import '@fontsource/abel/400.css';
+@import '@fontsource-variable/inter';
+
+/* ------------------------------------------------------------------ */
+/* Design tokens                                                       */
+/* ------------------------------------------------------------------ */
+/* Brand red is #DA291C — 6.6:1 against white, so it passes WCAG AA
+   both as text on white and as white text on a red button. Never
+   hardcode a colour in a component; reach for a token. */
+
+@theme {
+  --color-brand: #da291c;
+  --color-brand-dark: #a81a10;
+  --color-brand-tint: #fdf0ee;
+
+  --color-ink: #14100f;
+  --color-ink-soft: #4a4340;
+  --color-ink-faint: #746b67;
+
+  --color-cream: #fffcf7;
+  --color-crust: #f4ece1;
+  --color-line: #e6dbcd;
+
+  --font-display: 'Abel', 'Arial Narrow', sans-serif;
+  --font-sans: 'Inter Variable', 'Inter', system-ui, -apple-system, sans-serif;
+
+  --radius-card: 0.875rem;
+}
+
+/* ------------------------------------------------------------------ */
+/* Base                                                                */
+/* ------------------------------------------------------------------ */
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    /* Keep sticky headers from covering anchor targets on /menu. */
+    scroll-padding-top: 7.5rem;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+
+  body {
+    background-color: var(--color-cream);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    letter-spacing: 0.01em;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  /* One consistent, always-visible focus treatment. */
+  :focus-visible {
+    outline: 3px solid var(--color-brand);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Components                                                          */
+/* ------------------------------------------------------------------ */
+
+/* `@utility` rather than a `components` class, so `@apply btn` composes. */
+@utility btn {
+  @apply inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full px-6 py-3
+         text-base font-semibold tracking-wide transition;
+}
+
+@utility btn-primary {
+  @apply btn bg-brand text-white shadow-sm hover:bg-brand-dark active:scale-[0.98];
+}
+
+@utility btn-secondary {
+  @apply btn border-2 border-ink/15 bg-white text-ink hover:border-ink/35 hover:bg-crust;
+}
+
+@layer components {
+  .eyebrow {
+    @apply text-xs font-semibold uppercase tracking-[0.18em] text-brand;
+  }
+
+  .section {
+    @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
+  }
+
+  /* Long-form legal copy. */
+  .prose-legal {
+    @apply text-[0.975rem] leading-relaxed text-ink-soft;
+  }
+  .prose-legal h2 {
+    @apply mt-10 mb-3 font-display text-2xl text-ink;
+  }
+  .prose-legal h3 {
+    @apply mt-6 mb-2 font-sans text-base font-semibold text-ink;
+  }
+  .prose-legal p {
+    @apply mb-4;
+  }
+  .prose-legal ul {
+    @apply mb-4 list-disc space-y-2 pl-6;
+  }
+  .prose-legal a {
+    @apply font-medium text-brand underline underline-offset-2 hover:text-brand-dark;
+  }
+  .prose-legal strong {
+    @apply font-semibold text-ink;
+  }
+}

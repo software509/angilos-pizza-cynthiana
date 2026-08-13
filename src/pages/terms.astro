@@ -1,0 +1,136 @@
+---
+import Legal from '../layouts/Legal.astro'
+import Todo from '../components/Todo.astro'
+import { site, addressOneLine, CONTACT_EMAIL, LEGAL_ENTITY } from '../config/site'
+
+const description = `Terms and conditions for using the Angilo's Pizza Cynthiana website and placing online orders.`
+---
+
+<Legal
+  title="Terms & Conditions"
+  description={description}
+  updated="August 13, 2026"
+>
+  <p>
+    These Terms &amp; Conditions ("Terms") govern your use of this website and any order you place
+    through it. This website is operated by {LEGAL_ENTITY}, the Angilo's Pizza location at {
+      addressOneLine
+    } ("we", "us", "our"). By using this site you agree to these Terms. If you do not agree, please
+    do not use the site. {!site.legalEntity && <Todo label="confirm the registered business name" />}
+  </p>
+
+  <h2>Ordering through our online ordering partner</h2>
+  <p>
+    The "Order Now" buttons on this site take you to <strong>TableTeq</strong>, a third-party online
+    ordering platform. Your order, your payment and your account (if you create one) are handled on
+    TableTeq's platform under <strong>TableTeq's own terms of service and privacy policy</strong>,
+    not these Terms. We are not responsible for the availability, accuracy, security or conduct of
+    that platform, though we are of course responsible for the food we make and hand you.
+  </p>
+  <p>
+    An order is not accepted until we confirm it. We may decline or cancel an order — and refund any
+    payment taken — if an item is out of stock, if the order cannot be prepared, if pricing was
+    displayed in error, or if we suspect fraud or abuse.
+  </p>
+
+  <h2>Menu, pricing and availability</h2>
+  <p>
+    We try to keep the menu on this site accurate and current, but the prices and item availability
+    shown at checkout on our ordering platform are the ones that apply to your order. Prices are
+    subject to change without notice, and printed or on-site prices may differ from online prices.
+    Applicable Kentucky sales tax is added at checkout. Some items are seasonal or limited, and
+    daily specials are not available on holidays.
+  </p>
+
+  <h2>Pickup and delivery</h2>
+  <p>
+    Quoted preparation and pickup times are estimates, not guarantees. Please pick your order up
+    promptly — we cannot guarantee food quality or food safety for orders left uncollected, and we
+    are not able to remake or refund an order that was collected long after it was ready. Where
+    delivery is offered, it may be provided by a third-party service subject to that service's own
+    terms, fees and delivery area.
+  </p>
+
+  <h2>Food allergies and safety</h2>
+  <p>
+    <strong>
+      Consuming raw or undercooked meats or poultry may increase your risk of foodborne illness.
+    </strong>
+  </p>
+  <p>
+    Our kitchen prepares food containing wheat, dairy, egg, soy, fish and shellfish in shared
+    equipment and shared spaces. We cannot guarantee that any item is free of a given allergen, and
+    ingredients may change without notice. If you have a food allergy or dietary restriction, please
+    tell us directly at {site.phone} before ordering. You are responsible for the suitability of the
+    food you order for your own health needs.
+  </p>
+
+  <h2>Cancellations and refunds</h2>
+  <p>
+    Because food is made to order, orders generally cannot be cancelled once preparation has begun.
+    If something is wrong with your order, contact us at {site.phone} on the same day and we will
+    make it right — typically by remaking the item or issuing a refund. Refunds are returned to the
+    original payment method and may take several business days to appear, depending on your bank and
+    on our ordering platform's processing times.
+  </p>
+
+  <h2>Acceptable use</h2>
+  <p>
+    You agree not to use this site to break the law, to interfere with or disrupt the site, to
+    attempt to gain unauthorized access to it, to scrape or copy it at scale, or to place fraudulent
+    or abusive orders. We may restrict access to anyone who does.
+  </p>
+
+  <h2>Intellectual property</h2>
+  <p>
+    The Angilo's name, logo, mascot, menu content, photography and site design are the property of
+    their respective owners and are protected by trademark and copyright law. You may not reproduce
+    or use them commercially without written permission. You may of course share links to this site.
+  </p>
+
+  <h2>Third-party links</h2>
+  <p>
+    This site links to third parties, including our ordering platform and mapping services. We do not
+    control those sites and are not responsible for their content, terms or privacy practices.
+  </p>
+
+  <h2>Disclaimer and limitation of liability</h2>
+  <p>
+    This website is provided "as is" and "as available", without warranties of any kind, whether
+    express or implied, to the fullest extent permitted by law. We do not warrant that the site will
+    be uninterrupted, error-free or free of harmful components.
+  </p>
+  <p>
+    To the fullest extent permitted by Kentucky law, our total liability arising out of or relating
+    to your use of this website or any order placed through it is limited to the amount you paid for
+    the order concerned. We are not liable for indirect, incidental, special or consequential
+    damages. Nothing in these Terms limits any liability that cannot be limited by law, including
+    liability for death or personal injury caused by negligence.
+  </p>
+
+  <h2>Changes to these Terms</h2>
+  <p>
+    We may update these Terms from time to time. The version posted on this page at the time you
+    place an order is the version that applies. The "last updated" date above tells you when this
+    page last changed.
+  </p>
+
+  <h2>Governing law</h2>
+  <p>
+    These Terms are governed by the laws of the <strong>Commonwealth of Kentucky</strong>, without
+    regard to its conflict-of-laws rules. Any dispute will be brought in the state or federal courts
+    located in Kentucky.
+  </p>
+
+  <h2>Contact</h2>
+  <p>
+    Questions about these Terms? Call us at <a href={site.phoneHref}>{site.phone}</a>, write to us at
+    {addressOneLine}, or email {CONTACT_EMAIL ? <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> : <Todo label="add a contact email address" />}.
+  </p>
+
+  <hr class="my-10 border-line" />
+  <p class="text-sm text-ink-faint">
+    This page is a plain-language starting point, not legal advice. Please have it reviewed by a
+    qualified attorney before you rely on it.
+  </p>
+</Legal>

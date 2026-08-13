@@ -1,0 +1,64 @@
+---
+import { getStatus } from '../lib/hours'
+
+interface Props {
+  class?: string
+  /** Show the "Closes at …" line next to the badge. */
+  detail?: boolean
+}
+
+const { class: className = '', detail = true } = Astro.props
+
+// Rendered at build time so the badge is correct with JavaScript disabled;
+// the script below re-checks against the visitor's real clock on load.
+const status = getStatus()
+---
+
+<span
+  class:list={[
+    'inline-flex flex-wrap items-center gap-x-2 gap-y-1 text-sm font-medium',
+    className,
+  ]}
+  data-open-status
+  data-state={status.isOpen ? 'open' : 'closed'}
+>
+  <span
+    class="inline-flex items-center gap-2 rounded-full px-3 py-1 text-xs font-semibold uppercase tracking-wider
+           data-[state=closed]:bg-ink/8 data-[state=closed]:text-ink-soft
+           data-[state=open]:bg-emerald-600/12 data-[state=open]:text-emerald-800"
+    data-state={status.isOpen ? 'open' : 'closed'}
+    data-status-pill
+  >
+    <span
+      class="size-2 rounded-full data-[state=closed]:bg-ink-faint data-[state=open]:bg-emerald-600"
+      data-state={status.isOpen ? 'open' : 'closed'}
+      data-status-dot
+      aria-hidden="true"></span>
+    <span data-status-label>{status.label}</span>
+  </span>
+  {detail && <span class="text-ink-soft" data-status-detail>{status.detail}</span>}
+</span>
+
+<script>
+  import { getStatus } from '../lib/hours'
+
+  const refresh = () => {
+    const status = getStatus()
+    const state = status.isOpen ? 'open' : 'closed'
+
+    document.querySelectorAll<HTMLElement>('[data-open-status]').forEach((root) => {
+      root.dataset.state = state
+      root.querySelectorAll<HTMLElement>('[data-status-pill], [data-status-dot]').forEach((el) => {
+        el.dataset.state = state
+      })
+      const label = root.querySelector<HTMLElement>('[data-status-label]')
+      if (label) label.textContent = status.label
+      const detail = root.querySelector<HTMLElement>('[data-status-detail]')
+      if (detail) detail.textContent = status.detail
+    })
+  }
+
+  refresh()
+  // Keep a long-lived tab honest across the open/close boundary.
+  setInterval(refresh, 60_000)
+</script>

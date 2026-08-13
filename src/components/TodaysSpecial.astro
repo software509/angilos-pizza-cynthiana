@@ -1,0 +1,62 @@
+---
+import { dailySpecials, dailySpecialsNote } from '../data/menu'
+import { todayIndex } from '../lib/hours'
+
+// Build-time value; the script below corrects it against the visitor's clock.
+const today = todayIndex()
+---
+
+<section class="section py-16 sm:py-20" aria-labelledby="specials-heading" data-specials>
+  <div class="max-w-2xl">
+    <p class="eyebrow">Every week</p>
+    <h2 id="specials-heading" class="mt-2 font-display text-4xl text-ink sm:text-5xl">
+      Daily specials
+    </h2>
+    <p class="mt-4 text-ink-soft">{dailySpecialsNote}</p>
+  </div>
+
+  <ul role="list" class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+    {
+      dailySpecials.map((special) => (
+        <li
+          data-day={special.day}
+          data-today={special.day === today ? 'true' : 'false'}
+          class="group rounded-card border border-line bg-white p-6 transition
+                 data-[today=true]:border-brand data-[today=true]:bg-brand-tint data-[today=true]:shadow-sm"
+        >
+          <div class="flex items-baseline justify-between gap-3">
+            <h3 class="font-display text-2xl text-ink">{special.dayName}</h3>
+            <span
+              class="hidden rounded-full bg-brand px-2.5 py-1 text-[0.65rem] font-bold uppercase tracking-wider text-white group-data-[today=true]:inline-block"
+              data-today-badge
+            >
+              Today
+            </span>
+          </div>
+          <ul role="list" class="mt-3 space-y-2 text-sm leading-relaxed text-ink-soft">
+            {special.items.map((item) => (
+              <li class="flex gap-2">
+                <span aria-hidden="true" class="mt-2 size-1.5 shrink-0 rounded-full bg-brand" />
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
+        </li>
+      ))
+    }
+  </ul>
+
+  <p class="mt-6 text-sm text-ink-faint">
+    Daily specials are dine-in and carryout at the Cynthiana store. Ask us about availability on
+    holidays.
+  </p>
+</section>
+
+<script>
+  import { todayIndex } from '../lib/hours'
+
+  const today = String(todayIndex())
+  document.querySelectorAll<HTMLElement>('[data-specials] [data-day]').forEach((card) => {
+    card.dataset.today = card.dataset.day === today ? 'true' : 'false'
+  })
+</script>

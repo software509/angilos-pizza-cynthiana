@@ -1,0 +1,44 @@
+---
+import { priceLine, type MenuSection } from '../data/menu'
+
+interface Props {
+  section: MenuSection
+}
+
+const { section } = Astro.props
+---
+
+<section id={section.id} aria-labelledby={`${section.id}-heading`} class="scroll-mt-32">
+  <h2 id={`${section.id}-heading`} class="font-display text-3xl text-ink sm:text-4xl">
+    {section.title}
+  </h2>
+  {section.note && <p class="mt-2 max-w-2xl text-sm text-ink-soft">{section.note}</p>}
+
+  <ul role="list" class="mt-6 divide-y divide-line/80 border-y border-line/80">
+    {
+      section.items.map((item) => (
+        <li class="flex flex-col gap-1 py-4 sm:flex-row sm:items-baseline sm:justify-between sm:gap-8">
+          <div class="min-w-0">
+            <h3 class="font-sans text-base font-semibold text-ink">{item.name}</h3>
+            {item.description && (
+              <p class="mt-1 text-sm leading-relaxed text-ink-soft">{item.description}</p>
+            )}
+          </div>
+          <p class="shrink-0 font-display text-lg tracking-wide text-brand sm:text-right">
+            {priceLine(item)}
+          </p>
+        </li>
+      ))
+    }
+  </ul>
+
+  {
+    section.footnotes && (
+      <ul role="list" class="mt-4 space-y-1 text-sm text-ink-faint">
+        {section.footnotes.map((note) => (
+          <li>{note}</li>
+        ))}
+      </ul>
+    )
+  }
+</section>

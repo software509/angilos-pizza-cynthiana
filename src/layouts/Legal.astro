@@ -1,0 +1,24 @@
+---
+import Base from './Base.astro'
+
+interface Props {
+  title: string
+  description: string
+  /** Human-readable date this document last changed. Update it when you edit. */
+  updated: string
+}
+
+const { title, description, updated } = Astro.props
+---
+
+<Base title={title} description={description}>
+  <article class="section max-w-3xl pt-10 pb-16 sm:pt-14">
+    <p class="eyebrow">Legal</p>
+    <h1 class="mt-2 font-display text-5xl text-ink sm:text-6xl">{title}</h1>
+    <p class="mt-3 text-sm text-ink-faint">Last updated {updated}</p>
+
+    <div class="prose-legal mt-10">
+      <slot />
+    </div>
+  </article>
+</Base>

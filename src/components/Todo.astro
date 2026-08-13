@@ -1,0 +1,19 @@
+---
+/**
+ * A visible, deliberately loud placeholder for details the business still has
+ * to supply (legal entity name, contact email). Impossible to miss in review,
+ * and easy to grep for before launch: `grep -rn "data-todo" src/`.
+ */
+interface Props {
+  label: string
+}
+
+const { label } = Astro.props
+---
+
+<mark
+  data-todo
+  class="rounded bg-amber-200 px-1.5 py-0.5 font-semibold text-amber-950 not-italic"
+>
+  [TODO: {label}]
+</mark>

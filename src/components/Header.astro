@@ -1,0 +1,132 @@
+---
+import OrderButton from './OrderButton.astro'
+import { site } from '../config/site'
+import { withBase, isCurrentPath } from '../lib/url'
+
+const path = Astro.url.pathname
+
+const nav = [
+  { href: '/', label: 'Home' },
+  { href: '/menu', label: 'Menu' },
+  { href: '/contact', label: 'Visit Us' },
+]
+
+const isCurrent = (href: string) => isCurrentPath(path, href)
+---
+
+<header class="sticky top-0 z-50 border-b border-line/70 bg-cream/95 backdrop-blur">
+  <div class="section flex h-20 items-center justify-between gap-4">
+    <a href={withBase('/')} class="flex shrink-0 items-center gap-3" aria-label={`${site.fullName} — home`}>
+      <img
+        src={withBase('/images/angilos-logo.webp')}
+        alt=""
+        width="150"
+        height="94"
+        class="h-12 w-auto sm:h-14"
+        decoding="async"
+      />
+      <span class="sr-only">{site.fullName}</span>
+      <span
+        class="hidden border-l border-line pl-3 font-display text-lg leading-tight text-ink-soft lg:block"
+      >
+        {site.locationName}<span class="block text-xs uppercase tracking-widest text-ink-faint"
+          >Kentucky</span
+        >
+      </span>
+    </a>
+
+    <nav aria-label="Main" class="hidden items-center gap-1 md:flex">
+      {
+        nav.map((item) => (
+          <a
+            href={withBase(item.href)}
+            aria-current={isCurrent(item.href) ? 'page' : undefined}
+            class:list={[
+              'rounded-full px-4 py-2 text-sm font-semibold transition',
+              isCurrent(item.href)
+                ? 'bg-brand-tint text-brand'
+                : 'text-ink-soft hover:bg-crust hover:text-ink',
+            ]}
+          >
+            {item.label}
+          </a>
+        ))
+      }
+    </nav>
+
+    <div class="flex items-center gap-2">
+      <a
+        href={site.phoneHref}
+        class="hidden rounded-full px-3 py-2 text-sm font-semibold text-ink-soft hover:bg-crust hover:text-ink lg:inline-block"
+      >
+        {site.phone}
+      </a>
+      <!-- Always visible, including on phones — this is the primary action. -->
+      <OrderButton compact />
+
+      <button
+        type="button"
+        class="rounded-full p-2.5 text-ink hover:bg-crust md:hidden"
+        aria-expanded="false"
+        aria-controls="mobile-nav"
+        data-nav-toggle
+      >
+        <span class="sr-only">Menu</span>
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          class="size-6"
+        >
+          <path d="M3 6h18M3 12h18M3 18h18"></path>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <div id="mobile-nav" class="hidden border-t border-line bg-cream md:hidden" data-nav-panel>
+    <nav aria-label="Main (mobile)" class="section flex flex-col gap-1 py-4">
+      {
+        nav.map((item) => (
+          <a
+            href={withBase(item.href)}
+            aria-current={isCurrent(item.href) ? 'page' : undefined}
+            class:list={[
+              'rounded-xl px-4 py-3 text-base font-semibold',
+              isCurrent(item.href) ? 'bg-brand-tint text-brand' : 'text-ink hover:bg-crust',
+            ]}
+          >
+            {item.label}
+          </a>
+        ))
+      }
+      <!-- No Order Now here — it already sits in the header bar on every width. -->
+      <a href={site.phoneHref} class="rounded-xl px-4 py-3 text-base font-semibold text-ink hover:bg-crust">
+        Call {site.phone}
+      </a>
+    </nav>
+  </div>
+</header>
+
+<script>
+  const toggle = document.querySelector<HTMLButtonElement>('[data-nav-toggle]')
+  const panel = document.querySelector<HTMLElement>('[data-nav-panel]')
+
+  toggle?.addEventListener('click', () => {
+    const open = toggle.getAttribute('aria-expanded') === 'true'
+    toggle.setAttribute('aria-expanded', String(!open))
+    panel?.classList.toggle('hidden', open)
+  })
+
+  // Escape closes the panel and returns focus to the trigger.
+  document.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape') return
+    if (toggle?.getAttribute('aria-expanded') !== 'true') return
+    toggle.setAttribute('aria-expanded', 'false')
+    panel?.classList.add('hidden')
+    toggle.focus()
+  })
+</script>

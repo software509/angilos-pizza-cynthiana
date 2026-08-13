@@ -1,0 +1,87 @@
+---
+import { site, mapsHref } from '../config/site'
+import { withBase } from '../lib/url'
+import OpenStatus from './OpenStatus.astro'
+
+const year = new Date().getFullYear()
+
+const legal = [
+  { href: '/terms', label: 'Terms & Conditions' },
+  { href: '/privacy', label: 'Privacy Policy' },
+  { href: '/accessibility', label: 'Accessibility Statement' },
+]
+---
+
+<footer class="mt-24 border-t border-line bg-crust/60">
+  <div class="section grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-4">
+    <div class="sm:col-span-2 lg:col-span-1">
+      <img
+        src={withBase('/images/angilos-logo.webp')}
+        alt={`${site.name} logo`}
+        width="180"
+        height="113"
+        class="h-16 w-auto"
+        loading="lazy"
+        decoding="async"
+      />
+      <p class="mt-4 max-w-xs text-sm leading-relaxed text-ink-soft">
+        {site.tagline}. Pizza, strombolis and hoagies made to order on US-27 South.
+      </p>
+    </div>
+
+    <div>
+      <h2 class="font-display text-lg text-ink">Find us</h2>
+      <address class="mt-3 space-y-1 text-sm not-italic leading-relaxed text-ink-soft">
+        <a href={mapsHref} target="_blank" rel="noopener noreferrer" class="block hover:text-brand">
+          {site.address.street}<br />
+          {site.address.city}, {site.address.state}
+          {site.address.zip}
+        </a>
+        <a href={site.phoneHref} class="block font-semibold text-ink hover:text-brand">
+          {site.phone}
+        </a>
+      </address>
+    </div>
+
+    <div>
+      <h2 class="font-display text-lg text-ink">Hours</h2>
+      <dl class="mt-3 space-y-1 text-sm text-ink-soft">
+        {
+          site.hoursLabel.map((row) => (
+            <div class="flex flex-wrap gap-x-2">
+              <dt class="font-medium text-ink">{row.days}</dt>
+              <dd>{row.hours}</dd>
+            </div>
+          ))
+        }
+      </dl>
+      <OpenStatus class="mt-3" detail={false} />
+    </div>
+
+    <div>
+      <h2 class="font-display text-lg text-ink">Legal</h2>
+      <ul class="mt-3 space-y-2 text-sm">
+        {
+          legal.map((item) => (
+            <li>
+              <a href={withBase(item.href)} class="text-ink-soft underline-offset-2 hover:text-brand hover:underline">
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </div>
+
+  <div class="border-t border-line/80">
+    <div
+      class="section flex flex-col gap-2 py-6 text-xs text-ink-faint sm:flex-row sm:items-center sm:justify-between"
+    >
+      <p>&copy; {year} {site.name} — {site.locationName}. All rights reserved.</p>
+      <p class="sm:text-right">
+        Online ordering powered by TableTeq. Prices subject to change.
+      </p>
+    </div>
+  </div>
+</footer>

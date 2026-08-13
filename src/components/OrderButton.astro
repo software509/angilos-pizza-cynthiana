@@ -1,0 +1,57 @@
+---
+import { ORDER_URL, isOrderingLive } from '../config/site'
+
+interface Props {
+  variant?: 'primary' | 'secondary'
+  label?: string
+  class?: string
+  /** Render at hero scale. */
+  large?: boolean
+  /** Tighten padding for the header on small screens. */
+  compact?: boolean
+}
+
+const {
+  variant = 'primary',
+  label = 'Order Now',
+  class: className = '',
+  large = false,
+  compact = false,
+} = Astro.props
+
+// Loud, once-per-render reminder in the dev/build log — the button always
+// points at ORDER_URL, so an unset URL is a broken CTA, not a soft fallback.
+if (!isOrderingLive && import.meta.env.DEV) {
+  console.warn(
+    '\n  ⚠  ORDER_URL is still the placeholder — the Order Now button will not work.\n' +
+      '     Set the real TableTeq store URL in src/config/site.ts\n',
+  )
+}
+
+const base = variant === 'primary' ? 'btn-primary' : 'btn-secondary'
+const scale = large ? 'px-9 py-4 text-lg' : compact ? 'px-4 py-2.5 text-sm sm:px-6 sm:py-3' : ''
+---
+
+<a
+  href={ORDER_URL}
+  target="_blank"
+  rel="noopener noreferrer"
+  class:list={[base, scale, className]}
+>
+  <svg
+    aria-hidden="true"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    class="size-5 shrink-0"
+  >
+    <circle cx="8" cy="21" r="1"></circle>
+    <circle cx="19" cy="21" r="1"></circle>
+    <path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"></path>
+  </svg>
+  <span>{label}</span>
+  <span class="sr-only">(opens our ordering site in a new tab)</span>
+</a>

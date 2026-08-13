@@ -1,0 +1,87 @@
+---
+import Base from '../layouts/Base.astro'
+import LocationCard from '../components/LocationCard.astro'
+import OrderButton from '../components/OrderButton.astro'
+import { site, addressOneLine } from '../config/site'
+import { withBase } from '../lib/url'
+
+const description = `Angilo's Pizza is at ${addressOneLine}. Open Monday through Saturday, 11 AM to 9 PM. Call ${site.phone} or order online for carryout.`
+---
+
+<Base title="Visit Us" description={description}>
+  <section class="section pt-10 pb-8 sm:pt-14">
+    <p class="eyebrow">Find us</p>
+    <h1 class="mt-2 font-display text-5xl text-ink sm:text-6xl">Visit us in Cynthiana</h1>
+    <p class="mt-4 max-w-2xl text-lg leading-relaxed text-ink-soft">
+      We're on US-27 South in Cynthiana, Kentucky — carryout, dine-in, and online ordering when you'd
+      rather skip the wait.
+    </p>
+  </section>
+
+  <section class="section pb-16">
+    <LocationCard headingLevel="h2" />
+  </section>
+
+  <!-- Story -->
+  <section class="border-y border-line bg-white py-16 sm:py-20" aria-labelledby="story-heading">
+    <div class="section grid gap-10 lg:grid-cols-[1.1fr_1fr] lg:items-center lg:gap-16">
+      <div>
+        <p class="eyebrow">Since {site.established}</p>
+        <h2 id="story-heading" class="mt-2 font-display text-4xl text-ink sm:text-5xl">
+          A Cynthiana tradition
+        </h2>
+        <p class="mt-5 leading-relaxed text-ink-soft">
+          Angilo's has been feeding Harrison County since {site.established} — hand-built pizzas,
+          strombolis and hoagies, and a salad bar that still comes with the drink.
+        </p>
+        <p class="mt-4 leading-relaxed text-ink-soft">
+          Angilo's Pizza was established in Cincinnati in 1958 and grew across southwest Ohio and
+          northern Kentucky. This is the Cynthiana shop — our menu, our hours, our phone number.
+          Orders placed here come straight to our kitchen on US-27.
+        </p>
+        <div class="mt-8 flex flex-wrap gap-3">
+          <OrderButton />
+          <a href={withBase('/menu')} class="btn-secondary">Browse the menu</a>
+        </div>
+      </div>
+
+      <img
+        src={withBase('/images/appetizers.webp')}
+        alt="An appetizer spread laid out on an Angilo's pizza box: onion rings, mozzarella sticks, fried pickles, fried mushrooms, cheese breadsticks, crinkle fries and a cup of marinara."
+        width="1024"
+        height="682"
+        loading="lazy"
+        decoding="async"
+        class="w-full rounded-card object-cover"
+      />
+    </div>
+  </section>
+
+  <!-- Practical details -->
+  <section class="section py-16 sm:py-20" aria-labelledby="details-heading">
+    <h2 id="details-heading" class="font-display text-4xl text-ink sm:text-5xl">Good to know</h2>
+    <dl class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      <div class="rounded-card border border-line p-6">
+        <dt class="font-display text-2xl text-ink">Carryout &amp; dine-in</dt>
+        <dd class="mt-2 text-sm leading-relaxed text-ink-soft">
+          Order online or by phone for carryout, or eat in at the shop. Online orders are prepared as
+          soon as they reach the kitchen.
+        </dd>
+      </div>
+      <div class="rounded-card border border-line p-6">
+        <dt class="font-display text-2xl text-ink">Closed Sundays</dt>
+        <dd class="mt-2 text-sm leading-relaxed text-ink-soft">
+          We're open Monday through Saturday, 11:00 AM to 9:00 PM. Holiday hours can differ — give us
+          a call if you're planning around one.
+        </dd>
+      </div>
+      <div class="rounded-card border border-line p-6">
+        <dt class="font-display text-2xl text-ink">Allergies</dt>
+        <dd class="mt-2 text-sm leading-relaxed text-ink-soft">
+          Tell us when you order. Our kitchen handles wheat, dairy, egg, soy, fish and shellfish, so
+          we can't guarantee any item is allergen-free.
+        </dd>
+      </div>
+    </dl>
+  </section>
+</Base>

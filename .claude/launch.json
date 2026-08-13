@@ -1,0 +1,14 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "angilos-cynthiana",
+      "runtimeExecutable": "sh",
+      "runtimeArgs": [
+        "-c",
+        "cd /Users/alishahzad/Downloads/angilos-pizza-cynthiana && npm run dev"
+      ],
+      "port": 4321
+    }
+  ]
+}

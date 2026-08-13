@@ -1,0 +1,124 @@
+---
+import { site, mapsHref, mapsEmbedSrc } from '../config/site'
+import OpenStatus from './OpenStatus.astro'
+import OrderButton from './OrderButton.astro'
+
+interface Props {
+  headingLevel?: 'h1' | 'h2'
+  showMap?: boolean
+}
+
+const { headingLevel: Heading = 'h2', showMap = true } = Astro.props
+---
+
+<div class="grid gap-8 lg:grid-cols-2 lg:items-stretch">
+  <div class="rounded-card border border-line bg-white p-7 sm:p-9">
+    <p class="eyebrow">Cynthiana, Kentucky</p>
+    <Heading class="mt-2 font-display text-4xl text-ink sm:text-5xl">Visit the shop</Heading>
+
+    <OpenStatus class="mt-5" />
+
+    <dl class="mt-7 space-y-6 text-[0.95rem]">
+      <div>
+        <dt class="text-xs font-semibold uppercase tracking-widest text-ink-faint">Address</dt>
+        <dd class="mt-1.5">
+          <a
+            href={mapsHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="font-medium text-ink underline-offset-4 hover:text-brand hover:underline"
+          >
+            {site.address.street}<br />
+            {site.address.city}, {site.address.state} {site.address.zip}
+          </a>
+          <span class="sr-only">(opens Google Maps in a new tab)</span>
+        </dd>
+      </div>
+
+      <div>
+        <dt class="text-xs font-semibold uppercase tracking-widest text-ink-faint">Phone</dt>
+        <dd class="mt-1.5">
+          <a href={site.phoneHref} class="font-medium text-ink hover:text-brand">{site.phone}</a>
+        </dd>
+      </div>
+
+      <div>
+        <dt class="text-xs font-semibold uppercase tracking-widest text-ink-faint">Hours</dt>
+        <dd class="mt-1.5">
+          <ul role="list" class="space-y-1 text-ink-soft">
+            {
+              site.hoursLabel.map((row) => (
+                <li class="flex flex-wrap gap-x-2">
+                  <span class="font-medium text-ink">{row.days}</span>
+                  <span>{row.hours}</span>
+                </li>
+              ))
+            }
+          </ul>
+        </dd>
+      </div>
+    </dl>
+
+    <div class="mt-8 flex flex-wrap gap-3">
+      <OrderButton />
+      <a href={site.phoneHref} class="btn-secondary">Call the shop</a>
+    </div>
+  </div>
+
+  {
+    showMap && (
+      /* The map is loaded on request rather than on page load, so no visitor
+         data reaches Google unless they ask for it. Matches /privacy. */
+      <div
+        class="relative flex min-h-[22rem] flex-col items-center justify-center gap-4 overflow-hidden rounded-card border border-line bg-crust p-8 text-center"
+        data-map
+        data-embed={mapsEmbedSrc}
+        data-map-title={`Map showing ${site.fullName} at ${site.address.street}, ${site.address.city}, ${site.address.state}`}
+      >
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          class="size-10 text-brand"
+        >
+          <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
+          <circle cx="12" cy="10" r="3" />
+        </svg>
+        <p class="max-w-xs text-sm text-ink-soft">
+          We're on US-27 South, just past the bypass. Load the interactive map or open directions
+          in a new tab.
+        </p>
+        <div class="flex flex-wrap justify-center gap-3">
+          <button type="button" class="btn-secondary" data-map-load>
+            Load interactive map
+          </button>
+          <a href={mapsHref} target="_blank" rel="noopener noreferrer" class="btn-primary">
+            Get directions
+            <span class="sr-only">(opens Google Maps in a new tab)</span>
+          </a>
+        </div>
+        <p class="text-xs text-ink-faint">Loading the map connects you to Google Maps.</p>
+      </div>
+    )
+  }
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-map]').forEach((card) => {
+    card.querySelector<HTMLButtonElement>('[data-map-load]')?.addEventListener('click', () => {
+      const frame = document.createElement('iframe')
+      frame.src = card.dataset.embed ?? ''
+      frame.title = card.dataset.mapTitle ?? 'Map'
+      frame.loading = 'lazy'
+      frame.referrerPolicy = 'no-referrer-when-downgrade'
+      frame.className = 'h-full min-h-[22rem] w-full border-0'
+      card.replaceChildren(frame)
+      card.classList.remove('items-center', 'justify-center', 'p-8', 'text-center')
+      frame.focus()
+    })
+  })
+</script>

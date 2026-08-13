@@ -1,0 +1,122 @@
+---
+import Base from '../layouts/Base.astro'
+import MenuSectionBlock from '../components/MenuSection.astro'
+import OrderButton from '../components/OrderButton.astro'
+import OpenStatus from '../components/OpenStatus.astro'
+import { menu, pizzaToppings, foodSafetyNotice, dailySpecials, dailySpecialsNote } from '../data/menu'
+import { site } from '../config/site'
+
+const description = `The full Angilo's Pizza menu for Cynthiana, KY — pizza, strombolis, hoagies, wings, salads, pasta and kids meals, with current prices. Order online or call ${site.phone}.`
+---
+
+<Base title="Menu" description={description}>
+  <!-- Page head -->
+  <section class="section pt-10 pb-8 sm:pt-14">
+    <p class="eyebrow">Cynthiana, Kentucky</p>
+    <h1 class="mt-2 font-display text-5xl text-ink sm:text-6xl">Our menu</h1>
+    <p class="mt-4 max-w-2xl text-lg leading-relaxed text-ink-soft">
+      Everything we make, made to order. Prices below are current as of {site.menuEffective} and are
+      subject to change.
+    </p>
+    <div class="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
+      <OrderButton />
+      <OpenStatus />
+    </div>
+  </section>
+
+  <!-- Category nav -->
+  <nav
+    aria-label="Menu categories"
+    class="sticky top-20 z-40 border-y border-line bg-cream/95 backdrop-blur"
+  >
+    <div class="section">
+      <ul role="list" class="-mx-1 flex snap-x gap-1 overflow-x-auto py-3">
+        {
+          menu.map((section) => (
+            <li class="snap-start">
+              <a
+                href={`#${section.id}`}
+                class="block whitespace-nowrap rounded-full px-4 py-2 text-sm font-semibold text-ink-soft hover:bg-crust hover:text-ink"
+              >
+                {section.title}
+              </a>
+            </li>
+          ))
+        }
+        <li class="snap-start">
+          <a
+            href="#daily-specials"
+            class="block whitespace-nowrap rounded-full px-4 py-2 text-sm font-semibold text-ink-soft hover:bg-crust hover:text-ink"
+          >
+            Daily Specials
+          </a>
+        </li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Sections -->
+  <div class="section space-y-16 py-14 sm:space-y-20">
+    {
+      menu.map((section) => (
+        <>
+          <MenuSectionBlock section={section} />
+          {section.id === 'pizza' && (
+            <section aria-labelledby="toppings-heading" class="rounded-card bg-crust/70 p-7 sm:p-9">
+              <h2 id="toppings-heading" class="font-display text-2xl text-ink">
+                Delicious toppings
+              </h2>
+              <ul role="list" class="mt-4 flex flex-wrap gap-2">
+                {pizzaToppings.map((topping) => (
+                  <li class="rounded-full border border-line bg-white px-3.5 py-1.5 text-sm text-ink-soft">
+                    {topping}
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
+        </>
+      ))
+    }
+
+    <!-- Daily specials -->
+    <section id="daily-specials" aria-labelledby="daily-specials-heading" class="scroll-mt-32">
+      <h2 id="daily-specials-heading" class="font-display text-3xl text-ink sm:text-4xl">
+        Daily Specials
+      </h2>
+      <p class="mt-2 max-w-2xl text-sm text-ink-soft">{dailySpecialsNote}</p>
+      <dl class="mt-6 divide-y divide-line/80 border-y border-line/80">
+        {
+          dailySpecials.map((special) => (
+            <div class="flex flex-col gap-1 py-4 sm:flex-row sm:gap-8">
+              <dt class="w-32 shrink-0 font-display text-xl text-brand">{special.dayName}</dt>
+              <dd class="text-sm leading-relaxed text-ink-soft">{special.items.join(' · ')}</dd>
+            </div>
+          ))
+        }
+      </dl>
+      <p class="mt-4 text-sm text-ink-faint">
+        Daily specials are not available on holidays. Ask us if you're unsure.
+      </p>
+    </section>
+
+    <!-- Disclaimers -->
+    <aside class="rounded-card border border-line bg-white p-6 text-sm leading-relaxed text-ink-soft">
+      <p class="font-semibold text-ink">Before you order</p>
+      <p class="mt-2">{foodSafetyNotice}</p>
+      <p class="mt-2">
+        Prices and availability may change without notice, and the prices shown on our online
+        ordering site are the ones that apply at checkout. If you have a food allergy, please tell
+        us when you order — our kitchen handles wheat, dairy, egg, soy, fish and shellfish, so we
+        cannot guarantee any item is free of a given allergen.
+      </p>
+    </aside>
+  </div>
+
+  <!-- Sticky mobile order bar -->
+  <div
+    class="sticky bottom-0 z-40 border-t border-line bg-cream/95 px-5 py-3 backdrop-blur sm:hidden"
+  >
+    <OrderButton class="w-full" />
+  </div>
+</Base>

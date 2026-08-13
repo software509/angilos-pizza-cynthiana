@@ -1,0 +1,129 @@
+---
+import Legal from '../layouts/Legal.astro'
+import Todo from '../components/Todo.astro'
+import { site, addressOneLine, CONTACT_EMAIL } from '../config/site'
+import { withBase } from '../lib/url'
+
+const description = `Angilo's Pizza Cynthiana is committed to WCAG 2.1 Level AA. Here's what we've done, what we know isn't perfect, and how to get help.`
+---
+
+<Legal title="Accessibility Statement" description={description} updated="August 13, 2026">
+  <p>
+    Angilo's Pizza in Cynthiana wants everyone to be able to read our menu, find our hours and place
+    an order — including people who use screen readers, magnification, voice control or a keyboard
+    instead of a mouse.
+  </p>
+
+  <h2>Our commitment</h2>
+  <p>
+    We aim to conform to the
+    <a
+      href="https://www.w3.org/TR/WCAG21/"
+      target="_blank"
+      rel="noopener noreferrer">Web Content Accessibility Guidelines (WCAG) 2.1, Level AA</a
+    > across this website. We treat accessibility as part of building and maintaining the site, not as
+    a one-time task.
+  </p>
+
+  <h2>What we've done</h2>
+  <ul>
+    <li>
+      <strong>Our menu is real text, not a picture.</strong> Every item, description and price is
+      marked up as text a screen reader can read and a browser can enlarge or reflow.
+    </li>
+    <li>
+      <strong>Keyboard access.</strong> Every link, button and control can be reached and operated
+      with a keyboard, focus is always visible, and a "Skip to main content" link lets you jump past
+      the header.
+    </li>
+    <li>
+      <strong>Structure.</strong> Pages use proper headings, landmarks and lists, so you can navigate
+      by structure rather than reading top to bottom.
+    </li>
+    <li>
+      <strong>Colour and contrast.</strong> Text and interface colours are chosen to meet WCAG AA
+      contrast ratios, and colour is never the only way information is conveyed.
+    </li>
+    <li>
+      <strong>Images.</strong> Photographs carry descriptive alternative text; decorative images are
+      hidden from assistive technology.
+    </li>
+    <li>
+      <strong>Zoom and small screens.</strong> The site reflows to 320px and to 200% zoom without
+      loss of content or horizontal scrolling.
+    </li>
+    <li>
+      <strong>Motion.</strong> We honour your operating system's "reduce motion" setting.
+    </li>
+    <li>
+      <strong>The map loads on request.</strong> The Google Maps embed on our Visit Us page is
+      behind a button, so it never interrupts a screen reader unexpectedly, and a plain-text address
+      and directions link are always available instead.
+    </li>
+  </ul>
+
+  <h2>Known limitations</h2>
+  <p>We'd rather tell you about these than have you discover them:</p>
+  <ul>
+    <li>
+      <strong>Our printed menu PDF is a scanned image</strong> and is not readable by a screen
+      reader. That is exactly why the menu on this site is real text — please use
+      <a href={withBase('/menu')}>the menu page</a> rather than any printed or downloaded PDF. If you need the
+      menu read to you, call us and we'll go through it.
+    </li>
+    <li>
+      <strong>Online ordering runs on a third-party platform.</strong> When you click "Order Now" you
+      move to TableTeq's website, which we don't build or control, so we can't guarantee its
+      accessibility. If you hit a barrier there, call us at <a href={site.phoneHref}>{site.phone}</a> and
+      we will take your order over the phone — same menu, same prices.
+    </li>
+    <li>
+      <strong>The embedded Google map</strong> is third-party content with limited accessibility. The
+      full address and a directions link are always available as text.
+    </li>
+  </ul>
+
+  <h2>If something doesn't work for you</h2>
+  <p>
+    Tell us and we'll fix it — and in the meantime we'll get you what you need another way. We aim to
+    respond within <strong>five business days</strong>.
+  </p>
+  <ul>
+    <li>Phone: <a href={site.phoneHref}>{site.phone}</a> — Monday to Saturday, 11:00 AM to 9:00 PM</li>
+    <li>
+      Email: {
+        CONTACT_EMAIL ? (
+          <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
+        ) : (
+          <Todo label="add an accessibility contact email address" />
+        )
+      }
+    </li>
+    <li>In person or by post: {addressOneLine}</li>
+  </ul>
+  <p>
+    It helps if you can tell us the page you were on, what you were trying to do, and what assistive
+    technology and browser you were using — but please get in touch either way.
+  </p>
+
+  <h2>Ordering by phone</h2>
+  <p>
+    Phone ordering is always available during opening hours and is not a lesser option: the same
+    menu, the same prices, and staff who can read items out, describe ingredients and take an
+    allergy note. Call <a href={site.phoneHref}>{site.phone}</a>.
+  </p>
+
+  <h2>Assessment and date</h2>
+  <p>
+    This statement covers this website. Accessibility was evaluated by internal review during
+    development, including keyboard-only navigation, contrast checking and testing at mobile,
+    tablet and desktop widths. It has not yet been audited by an independent third party.
+  </p>
+
+  <hr class="my-10 border-line" />
+  <p class="text-sm text-ink-faint">
+    This statement describes our current position and is not legal advice. If you need a formal
+    conformance claim (for example a VPAT or an independent WCAG audit), please have one carried out
+    by a qualified accessibility auditor.
+  </p>
+</Legal>
