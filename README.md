@@ -104,9 +104,30 @@ list.
 
 ## Deploying
 
+**Live at <https://software509.github.io/angilos-pizza-cynthiana/>**
+
+Deployment is automatic: push to `main` and
+[`.github/workflows/deploy.yml`](.github/workflows/deploy.yml) type-checks, builds and publishes to
+GitHub Pages. A failing type-check fails the build, so a broken site can't reach the live URL.
+
+### Moving to a real domain
+
+The host is configured by environment variables, not hardcoded, so this is a small change:
+
+1. Point the domain's DNS at GitHub Pages and add it under **Settings → Pages → Custom domain**
+   (or drop a `CNAME` file in `public/`).
+2. Delete the `SITE_URL` and `BASE_PATH` lines from the workflow's `env:` block.
+3. Set the real domain as `site` in [`astro.config.mjs`](astro.config.mjs).
+
+The base path then falls back to `/`, and every internal link, the canonical tags, the sitemap and
+`robots.txt` follow automatically — `withBase()` in [`src/lib/url.ts`](src/lib/url.ts) is what makes
+that work, so keep using it for internal links and anything in `public/`.
+
+### Deploying somewhere else
+
 ```bash
 npm run build
 ```
 
-Then publish `dist/` as a static site. Set the production domain in `astro.config.mjs`
-(`site:`) and in `public/robots.txt` so canonical URLs and the sitemap point at the right host.
+`dist/` is a plain static folder — upload it anywhere. Set `SITE_URL` (and `BASE_PATH`, if it's
+served from a subdirectory) at build time to match where it will live.
