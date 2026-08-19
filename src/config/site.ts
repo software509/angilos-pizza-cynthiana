@@ -8,17 +8,11 @@
 /**
  * TableTeq online-ordering link for the Cynthiana store.
  *
- * ─────────────────────────────────────────────────────────────────────────
- *  TODO: replace with the real store URL, in the form
- *        https://order.tableteq.com/store/<uuid>
- *
- *  Every "Order Now" button on the site points here — header, hero, menu,
- *  location card and the ordering band. One edit and online ordering works
- *  everywhere. Until then the buttons are live but lead nowhere, and the dev
- *  server logs a warning on every render.
- * ─────────────────────────────────────────────────────────────────────────
+ * Every "Order Now" button on the site points here — header, hero, menu,
+ * location card and the ordering band — so this is the only place to change
+ * if the store URL ever moves.
  */
-export const ORDER_URL = 'https://order.tableteq.com/store/REPLACE_WITH_STORE_ID'
+export const ORDER_URL = 'https://order.tableteq.com/store/66946abd-5dbe-4e17-8cf2-778ed80bbf58'
 
 /** True once ORDER_URL points at a real TableTeq store rather than the placeholder. */
 export const isOrderingLive = !ORDER_URL.includes('REPLACE_WITH_STORE_ID')

@@ -9,22 +9,20 @@ hosted anywhere (Netlify, Vercel, Cloudflare Pages, S3, or any web server).
 
 ---
 
-## Before launch — the one thing that must be filled in
+## Online ordering
 
-Open [`src/config/site.ts`](src/config/site.ts) and replace the placeholder:
+Every **Order Now** button on the site — the header at every screen width, the hero, the menu page,
+the location card and the ordering band — points at a single constant, `ORDER_URL` in
+[`src/config/site.ts`](src/config/site.ts):
 
 ```ts
-export const ORDER_URL = 'https://order.tableteq.com/store/REPLACE_WITH_STORE_ID'
+export const ORDER_URL = 'https://order.tableteq.com/store/66946abd-5dbe-4e17-8cf2-778ed80bbf58'
 ```
 
-with the real TableTeq store URL for Cynthiana.
+That's the live TableTeq store for Cynthiana. If it ever moves, change it there and nowhere else —
+the buttons and the `OrderAction` structured data both read from it.
 
-Every **Order Now** button on the site points at that one constant — the header (at every screen
-width), the hero, the menu page, the location card and the ordering band. One edit and online
-ordering works everywhere. Until it's set the buttons render but lead nowhere, and `npm run dev`
-prints a warning on every render.
-
-### Other placeholders
+### Outstanding placeholders
 
 Search for `data-todo` to find every outstanding item rendered on the page:
 
