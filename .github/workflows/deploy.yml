@@ -19,12 +19,9 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
-    env:
-      # Project sites are served from https://<user>.github.io/<repo>/, so the
-      # build needs both halves. Moving to a custom domain? Delete these two
-      # lines and the site falls back to the defaults in astro.config.mjs.
-      SITE_URL: https://${{ github.repository_owner }}.github.io
-      BASE_PATH: /${{ github.event.repository.name }}
+    # No SITE_URL / BASE_PATH here: the site is served from the root of its
+    # own domain, so astro.config.mjs's defaults are correct. public/CNAME is
+    # what tells GitHub Pages which domain to answer on.
     steps:
       - uses: actions/checkout@v4
 

@@ -9,10 +9,10 @@ import sitemap from '@astrojs/sitemap'
  *   - Local dev and a custom domain: nothing to set, the site lives at `/`.
  *   - GitHub Pages project site: served from `/<repo>/`, so CI sets both vars.
  *
- * When this moves to angiloscynthiana.com, drop the env vars from the
- * workflow and the base path disappears on its own.
+ * The custom domain is live, so the workflow no longer sets either var and
+ * the site serves from the root of angilospizzacynthiana.com.
  */
-const site = process.env.SITE_URL ?? 'https://angiloscynthiana.com'
+const site = process.env.SITE_URL ?? 'https://angilospizzacynthiana.com'
 const base = process.env.BASE_PATH ?? '/'
 
 // https://astro.build/config
