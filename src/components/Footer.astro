@@ -78,9 +78,13 @@ const legal = [
     <div
       class="section flex flex-col gap-2 py-6 text-xs text-ink-faint sm:flex-row sm:items-center sm:justify-between"
     >
-      <p>&copy; {year} {site.name} — {site.locationName}. All rights reserved.</p>
+      <p>
+        &copy; {year} {site.name} — {site.locationName}. All rights reserved.<br />
+        Locally owned and operated in {site.address.city}, {site.address.stateFull}, USA.
+      </p>
       <p class="sm:text-right">
-        Online ordering powered by TableTeq. Prices subject to change.
+        All prices in US dollars (USD). Prices subject to change.<br />
+        Online ordering powered by TableTeq.
       </p>
     </div>
   </div>

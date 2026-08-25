@@ -25,6 +25,10 @@ const structuredData = {
   url: Astro.site?.href,
   telephone: site.phone,
   priceRange: '$',
+  // Stated explicitly so search engines and aggregators read this as a US
+  // business trading in US dollars, rather than inferring it.
+  currenciesAccepted: 'USD',
+  paymentAccepted: 'Cash, Credit Card, Debit Card',
   servesCuisine: ['Pizza', 'Sandwiches', 'American'],
   image: new URL(withBase('/images/angilos-logo.webp'), Astro.site).href,
   address: {
@@ -39,6 +43,11 @@ const structuredData = {
     '@type': 'GeoCoordinates',
     latitude: site.geo.lat,
     longitude: site.geo.lng,
+  },
+  areaServed: {
+    '@type': 'City',
+    name: `${site.address.city}, ${site.address.stateFull}`,
+    containedInPlace: { '@type': 'Country', name: 'United States' },
   },
   openingHoursSpecification: [
     {
@@ -71,7 +80,7 @@ const structuredData = {
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="en-US">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -93,6 +102,8 @@ const structuredData = {
     <meta name="twitter:card" content="summary" />
 
     <meta name="geo.region" content="US-KY" />
+    <meta name="geo.position" content={`${site.geo.lat};${site.geo.lng}`} />
+    <meta name="ICBM" content={`${site.geo.lat}, ${site.geo.lng}`} />
     <meta name="geo.placename" content={`${site.address.city}, ${site.address.stateFull}`} />
 
     <script type="application/ld+json" set:html={JSON.stringify(structuredData)} is:inline />
