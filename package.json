@@ -6,7 +6,7 @@
   "description": "Online ordering website for Angilo's Pizza — Cynthiana, KY",
   "scripts": {
     "dev": "astro dev --port 4321",
-    "start": "astro dev --port 4321",
+    "start": "node server.mjs",
     "build": "astro check && astro build",
     "preview": "astro preview --port 4321",
     "astro": "astro"
@@ -17,10 +17,14 @@
     "@fontsource/abel": "^5.3.0",
     "@tailwindcss/vite": "^4.1.14",
     "astro": "^5.14.1",
+    "sirv": "^3.0.2",
     "tailwindcss": "^4.1.14"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.4",
     "typescript": "^5.9.2"
+  },
+  "engines": {
+    "node": ">=20"
   }
 }
